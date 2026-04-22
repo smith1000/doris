@@ -116,6 +116,8 @@ public class CascadesContext implements ScheduleContext {
     private final Optional<CascadesContext> parent;
 
     private final Map<List<String>, MaterializationContext> materializationContexts;
+    private boolean privChecked = false;
+
     private boolean isLeadingJoin = false;
 
     private boolean isLeadingDisableJoinReorder = false;
@@ -486,6 +488,14 @@ public class CascadesContext implements ScheduleContext {
             }
             p.value().setStatistics(updatedConsumerStats);
         }
+    }
+
+    public boolean isPrivChecked() {
+        return privChecked;
+    }
+
+    public void setPrivChecked(boolean privChecked) {
+        this.privChecked = privChecked;
     }
 
     public boolean isLeadingJoin() {
